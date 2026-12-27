@@ -175,27 +175,24 @@
         <item name="android:layout_marginEnd">5dip</item>
     </style>
 
-    <style name="SettingsLight" parent="android:Theme.Material.Light">
-        <item name="android:forceDarkAllowed">true</item>
-        <item name="android:windowBackground">@color/phone_settings_background_color</item>
+    <style name="SettingsLight" parent="@style/Theme.SettingsBase.Expressive">
+        <item name="android:windowBackground">@color/settingslib_materialColorSurfaceContainer</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:actionBarStyle">@style/DialtactsActionBarStyle</item>
-        <item name="android:actionMenuTextColor">@color/phone_settings_actionbar_text_color</item>
+        <item name="android:actionMenuTextColor">@color/settingslib_materialColorOnSurface</item>
         <item name="android:actionOverflowButtonStyle">@style/DialtactsActionBarOverflow</item>
         <item name="android:windowActionBarOverlay">false</item>
-        <item name="android:colorPrimaryDark">@color/actionbar_background_color_dark</item>
-        <!-- Setting text. -->
-        <item name="android:textColorPrimary">@color/settings_text_color_primary</item>
-        <!-- Setting description. -->
-        <item name="android:textColorSecondary">@color/settings_text_color_secondary</item>
-        <item name="android:switchStyle">@style/TelephonySwitch</item>
-        <item name="switchStyle">@style/TelephonySwitch</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:dialogTheme">@style/DialerAlertDialogTheme</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
     </style>
 
     <style name="TelephonySwitch" parent="Widget.AppCompat.CompoundButton.Switch">
         <item name="android:thumb">@drawable/switch_thumb_on_telephony</item>
-	<item name="android:thumbTint">@color/switch_thumb_telephony</item>
-	<item name="android:track">@drawable/switch_track_on_telephony</item>
+        <item name="android:thumbTint">@color/switch_thumb_telephony</item>
+        <item name="android:track">@drawable/switch_track_on_telephony</item>
         <item name="android:trackTint">@color/switch_track_telephony</item>
         <item name="android:textOn">@null</item>
         <item name="android:textOff">@null</item>
@@ -204,60 +201,57 @@
 
     <style name="DialerSettingsLight" parent="SettingsLight">
         <!-- Action bar.-->
-        <item name="android:windowBackground">@color/dialer_background_color</item>
-        <item name="android:actionModeBackground">@color/dialer_background_color</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/settingslib_materialColorSurfaceContainer</item>
+        <item name="android:actionModeBackground">@color/settingslib_materialColorSurfaceContainer</item>
         <!-- Navigation bar.-->
-        <item name="android:navigationBarColor">@color/dialer_background_color</item>
-        <item name="android:navigationBarDividerColor">@color/dialer_divider_color</item>
-        <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:colorAccent">@color/dialer_theme_color</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarDividerColor">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/settingslib_materialColorPrimary</item>
         <item name="android:dialogTheme">@style/DialerAlertDialogTheme</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
         <item name="android:homeAsUpIndicator">@drawable/ic_back_arrow</item>
     </style>
 
     <style name="DialerAlertDialogTheme"
-        parent="@android:style/Theme.Material.Light.Dialog">
-        <item name="android:forceDarkAllowed">true</item>
-    </style>
+        parent="@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive" />
 
-    <style name="Empty" parent="@android:style/Theme.Material.Light">
-        <item name="android:forceDarkAllowed">true</item>
+    <style name="Empty" parent="@style/Theme.SettingsBase.Expressive">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsFloating">true</item>
         <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
     </style>
 
-    <!-- Style for the call settings action bar.  Should be kept in sync with Dialer. -->
+    <!-- Style for the call settings action bar. -->
     <style name="DialtactsActionBarStyle" parent="@style/TelephonyActionBarStyle">
         <!-- Shift the title text to the right -->
         <item name="android:contentInsetStart">@dimen/actionbar_contentInsetStart</item>
     </style>
 
-    <style name="TelephonyActionBarStyle" parent="android:Widget.Material.ActionBar">
+    <style name="TelephonyActionBarStyle" parent="@android:style/Widget.DeviceDefault.ActionBar">
         <item name="android:displayOptions">showHome|homeAsUp|showTitle</item>
-        <item name="android:background">@color/actionbar_background_color</item>
+        <item name="android:background">@color/settingslib_materialColorSurfaceContainer</item>
         <item name="android:titleTextStyle">@style/DialtactsActionBarTitleText</item>
         <item name="android:height">@dimen/action_bar_height</item>
-        <item name="android:elevation">@dimen/action_bar_elevation</item>
+        <item name="android:elevation">0dp</item>
         <!-- Empty icon -->
         <item name="android:icon">@android:color/transparent</item>
     </style>
 
-    <!-- Text in the action bar at the top of the screen.  Should be kept in sync with Dialer. -->
+    <!-- Text in the action bar at the top of the screen. -->
     <style name="DialtactsActionBarTitleText"
-           parent="@android:style/TextAppearance.Material.Widget.ActionBar.Title">
-        <item name="android:textColor">@color/dialer_primary_text_color</item>
-        <item name="android:textSize">@dimen/dialer_head1_font_size</item>
-        <item name="android:fontFamily">sans-serif-regular</item>
+           parent="@style/TextAppearance.SettingsLib.TitleLarge.Emphasized">
+        <item name="android:textColor">@color/settingslib_materialColorOnSurface</item>
     </style>
 
     <!-- Action bar overflow menu icon. -->
     <style name="DialtactsActionBarOverflow"
-           parent="@android:style/Widget.Holo.ActionButton.Overflow">
+           parent="@android:style/Widget.DeviceDefault.ActionButton.Overflow">
         <item name="android:src">@drawable/overflow_menu</item>
     </style>
 
@@ -290,17 +284,16 @@
     </style>
 
     <style name="EmergencyDialerAlertDialogTheme"
-           parent="@android:style/Theme.Material.Dialog">
-        <item name="android:forceDarkAllowed">true</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
-    </style>
+           parent="@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive" />
 
-    <style name="SimImportTheme" parent="@android:style/Theme.Material.Light">
-        <item name="android:forceDarkAllowed">true</item>
+    <style name="SimImportTheme" parent="@style/Theme.SettingsBase.Expressive">
         <item name="android:actionBarStyle">@style/TelephonyActionBarStyle</item>
-        <item name="android:colorPrimaryDark">@color/dialer_theme_color_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:homeAsUpIndicator">@drawable/ic_back_arrow</item>
         <item name="android:actionOverflowButtonStyle">@style/DialtactsActionBarOverflow</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
     </style>
 
     <style name="DialtactsDigitsTextAppearance">
@@ -312,17 +305,18 @@
         <item name="android:cursorVisible">false</item>
     </style>
 
-    <style name="Theme.Transparent" parent="android:Theme">
+    <style name="Theme.Transparent" parent="@style/Theme.SettingsBase.Expressive">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsFloating">true</item>
         <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
     </style>
 
-    <style name="Theme.Telephony.Transparent" parent="@android:style/Theme.DeviceDefault.Light">
-        <item name="android:forceDarkAllowed">true</item>
+    <style name="Theme.Telephony.Transparent" parent="@style/Theme.SettingsBase.Expressive">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowContentOverlay">@null</item>
@@ -330,6 +324,8 @@
         <item name="android:windowIsFloating">true</item>
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
     </style>
 
     <style name="CallSettingsWithoutDividerTheme" parent="DialerSettingsLight">
@@ -377,13 +373,17 @@
         <item name="android:textSize">@dimen/emergency_shortcut_tap_hint_text_size</item>
     </style>
 
-    <!--    <style name="RadioInfoTheme" parent="@android:style/Theme.DeviceDefault.DayNight">-->
-    <style name="RadioInfoTheme" parent="Theme.AppCompat.DayNight">
+    <style name="RadioInfoTheme" parent="Theme.Material3Expressive.DynamicColors.DayNight">
+        <item name="android:windowBackground">@color/settingslib_materialColorSurfaceContainer</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
         <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
     </style>
 
-    <!--    <style name="PhoneInformationV2Theme" parent="@android:style/Theme.DeviceDefault.DayNight">-->
-    <style name="PhoneInformationV2Theme" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="PhoneInformationV2Theme" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/settingslib_materialColorSurfaceContainer</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
         <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
     </style>
 </resources>
